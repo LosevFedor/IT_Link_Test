@@ -18,12 +18,10 @@ struct ZoomableScrollView<Content: View>: UIViewRepresentable {
     }
 
     func updateUIView(_ scrollView: UIScrollView, context: Context) {
-        // Удаляем старый контент, если есть
         for subview in scrollView.subviews {
             subview.removeFromSuperview()
         }
 
-        // Оборачиваем Content в AnyView для универсальности
         let hostingController = UIHostingController(rootView: AnyView(content))
         hostingController.view.translatesAutoresizingMaskIntoConstraints = false
         scrollView.addSubview(hostingController.view)

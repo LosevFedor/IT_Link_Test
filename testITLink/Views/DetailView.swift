@@ -1,4 +1,3 @@
-// Views/DetailView.swift
 import SwiftUI
 
 struct DetailView: View {
@@ -51,7 +50,6 @@ struct DetailView: View {
             }
         }
         .toolbar {
-            // Кнопка "Поделиться" в панели навигации
             ToolbarItem(placement: .navigationBarTrailing) {
                 if let url = shareURL {
                     ShareLink(item: url) {

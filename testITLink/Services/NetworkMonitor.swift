@@ -11,7 +11,7 @@ final class NetworkMonitor: ObservableObject {
     init() {
         monitor.pathUpdateHandler = { [weak self] path in
             let isConnected = path.status == .satisfied
-            print("📡 NetworkMonitor: isConnected = \(isConnected)") // ← ОБЯЗАТЕЛЬНО
+            print("NetworkMonitor: isConnected = \(isConnected)")
             DispatchQueue.main.async {
                 self?.isConnected = isConnected
             }

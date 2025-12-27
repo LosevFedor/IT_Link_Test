@@ -17,13 +17,11 @@ struct GridCellView: View {
                 ProgressView()
                     .scaleEffect(0.8)
             case .idle:
-                // Никогда не должно быть, но на всякий
                 Image(systemName: "photo.fill")
                     .foregroundColor(.gray)
             case .failed(let error):
                 switch error {
                 case .networkUnavailable:
-                    // Только если ошибка именно "нет сети"
                     VStack(spacing: 4) {
                         Image(systemName: "wifi.slash")
                             .font(.title2)
@@ -33,7 +31,6 @@ struct GridCellView: View {
                             .foregroundColor(.gray)
                     }
                 case .serverError, .decodingFailed:
-                    // Битая картинка — всегда показываем заглушку
                     Image(systemName: "exclamationmark.circle")
                         .font(.system(size: 40))
                         .foregroundColor(.red)

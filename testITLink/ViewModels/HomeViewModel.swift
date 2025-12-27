@@ -58,7 +58,7 @@ final class HomeViewModel: ObservableObject {
                         await self.retryFailedImages()
                         
                         if self.items.isEmpty && !self.configService.hasCachedImageList {
-                            print("🔄 Сеть восстановлена — загружаем список изображений")
+                            print("Сеть восстановлена — загружаем список изображений")
                             await self.loadItemsIfNeeded()
                         }
                     }
@@ -138,13 +138,13 @@ final class HomeViewModel: ObservableObject {
             }
 
         } catch let error as URLError where error.code == .notConnectedToInternet {
-            print("🔌 Нет сети при загрузке списка")
+            print("Нет сети при загрузке списка")
             await MainActor.run {
                 loadState = .failed
                 // Не очищаем items — но они и так пустые
             }
         } catch {
-            print("❌ Ошибка загрузки списка: \(error)")
+            print("Ошибка загрузки списка: \(error)")
         }
     }
 
@@ -161,26 +161,6 @@ final class HomeViewModel: ObservableObject {
         
         return true
     }
-
-//    private func preloadImages() {
-//        for item in items where item.url != nil {
-//            // Устанавливаем состояние в .loading
-//            DispatchQueue.main.async {
-//                self.imageStates[item.id] = .loading
-//            }
-//
-//            Task {
-//                let image = await imageLoader.loadImage(from: item.url!, for: item)
-//                await MainActor.run {
-//                    if let image {
-//                        self.imageStates[item.id] = .loaded(image)
-//                    } else {
-//                        self.imageStates[item.id] = .failed(nil)
-//                    }
-//                }
-//            }
-//        }
-//    }
 
     private func preloadImages() {
         for item in items where item.url != nil {
