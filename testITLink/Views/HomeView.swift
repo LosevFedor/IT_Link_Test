@@ -5,15 +5,18 @@ struct HomeView: View {
     @EnvironmentObject private var networkMonitor: NetworkMonitor
 
     var body: some View {
-        contentBody
+        GeometryReader { geometry in
+            contentView(for: geometry.size.width)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
     }
 
     @ViewBuilder
-    private var contentBody: some View {
+    private func contentView(for width: CGFloat) -> some View {
         if viewModel.items.isEmpty {
             emptyStateView
         } else {
-            gridView
+            gridView(for: width)
         }
     }
 
@@ -39,18 +42,16 @@ struct HomeView: View {
                 .multilineTextAlignment(.center)
                 .foregroundColor(.gray)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     private var loadingView: some View {
         ProgressView()
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    private var gridView: some View {
+    private func gridView(for width: CGFloat) -> some View {
         ScrollView {
             LazyVGrid(
-                columns: adaptiveColumns(),
+                columns: calculateColumns(for: width),
                 alignment: .center, spacing: 1
             ) {
                 ForEach(viewModel.items) { item in
@@ -69,11 +70,12 @@ struct HomeView: View {
         }
     }
 
-    private func adaptiveColumns() -> [GridItem] {
+    private func calculateColumns(for width: CGFloat) -> [GridItem] {
         let minSize: CGFloat = 100
         let maxSize: CGFloat = 120
-        let isPad = UIDevice.current.userInterfaceIdiom == .pad
-        let columns = isPad ? 4 : 3
-        return Array(repeating: GridItem(.flexible(minimum: minSize, maximum: maxSize), spacing: 1), count: columns)
+        let safeWidth = max(width, minSize)
+        let itemWidth = min(maxSize, max(minSize, safeWidth / 4))
+        let columnsCount = Int(safeWidth / itemWidth)
+        return Array(repeating: GridItem(.flexible(minimum: minSize, maximum: maxSize), spacing: 1), count: max(1, columnsCount))
     }
 }
